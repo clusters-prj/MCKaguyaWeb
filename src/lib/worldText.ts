@@ -8,6 +8,14 @@ import { unzipSync, zipSync, type Zippable } from "fflate";
 export type WorldTextErrorCode =
   | "bad_request"
   | "out_of_range"
+  | "not_configured"
+  | "no_base"
+  | "edition_mismatch"
+  | "no_changes"
+  | "too_many_changes"
+  | "too_many_open"
+  | "github_failed"
+  | "rate_limited"
   | "too_large"
   | "busy"
   | "bad_zip"
@@ -222,41 +230,57 @@ async function collect(dir: string, topFolder: string): Promise<Uint8Array> {
 }
 
 /** zipを受け取り、変換して結果のzipを返す */
+/**
+ * ワールドのzip（Java版 / 統合版 .mcworld）を、固定範囲のテキストに変換して output に出力する。
+ * output に world.json が先にあれば、to-text はそこに記録された設定（範囲・noData）も使う。
+ */
+export async function worldZipToTextDir(
+  zip: Uint8Array,
+  tempRoot: string,
+  output: string,
+  noData: boolean,
+): Promise<void> {
+  const entries = listEntries(zip);
+  const input = path.join(tempRoot, "in");
+  await fs.mkdir(input, { recursive: true });
+  const root = findRoot(entries, "level.dat");
+  if (root === null) throw new WorldTextError("no_world", 422);
+  await extract(
+    zip,
+    entries,
+    root,
+    (rel) =>
+      (WORLD_FILE.test(rel) && !WORLD_SKIP.test(rel)) || BEDROCK_FILE.test(rel),
+    input,
+  );
+  const args = ["to-text", input, output];
+  if (noData) args.push("--no-data");
+  args.push("--x", FIXED_RANGE.x, "--z", FIXED_RANGE.z);
+  await runCli(args, tempRoot);
+}
+
+/** zipを受け取り、変換して結果のzipを返す */
 export async function convert(
   mode: Mode,
   zip: Uint8Array,
   layout: "auto" | "legacy" | "dimensions",
   noData = false,
 ): Promise<{ zip: Uint8Array; filename: string }> {
-  const entries = listEntries(zip);
   const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "world-text-"));
   try {
-    const input = path.join(tempRoot, "in");
     const output = path.join(tempRoot, "out");
-    await fs.mkdir(input);
 
     if (mode === "to-text") {
-      const root = findRoot(entries, "level.dat");
-      if (root === null) throw new WorldTextError("no_world", 422);
-      await extract(
-        zip,
-        entries,
-        root,
-        (rel) =>
-          (WORLD_FILE.test(rel) && !WORLD_SKIP.test(rel)) ||
-          BEDROCK_FILE.test(rel),
-        input,
-      );
-      const args = ["to-text", input, output];
-      if (noData) args.push("--no-data");
-      args.push("--x", FIXED_RANGE.x, "--z", FIXED_RANGE.z);
-      await runCli(args, tempRoot);
+      await worldZipToTextDir(zip, tempRoot, output, noData);
       return {
         zip: await collect(output, "world-text"),
         filename: "world-text.zip",
       };
     }
 
+    const entries = listEntries(zip);
+    const input = path.join(tempRoot, "in");
+    await fs.mkdir(input);
     const root = findRoot(entries, "world.json");
     if (root === null) throw new WorldTextError("no_text", 422);
     await extract(zip, entries, root, (rel) => TEXT_FILE.test(rel), input);

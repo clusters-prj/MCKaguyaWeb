@@ -36,6 +36,7 @@ export const PAGES: { path: string; priority: string }[] = [
   { path: "/system", priority: "0.8" },
   { path: "/cont", priority: "0.8" },
   { path: "/archive", priority: "0.8" },
+  { path: "/archive/contribute", priority: "0.6" },
   { path: "/archive/world-text", priority: "0.5" },
   { path: "/contact", priority: "0.8" },
   { path: "/copyright", priority: "0.5" },
