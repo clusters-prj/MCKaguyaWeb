@@ -394,5 +394,8 @@
   "archive_contribute_step5": "檢查（validate）顯示 OK 後，提交 Pull Request。自動檢查也會執行。",
   "archive_contribute_note": "請以較小的單位、限定區域提交。同時編輯同一位置會產生衝突；開始較大的工作前，最好先在 Issue 中宣告區域。",
   "archive_contribute_link": "貢獻用儲存庫（GitHub）",
-  "archive_contribute_tool": "世界⇔文字轉換工具"
+  "archive_contribute_tool": "世界⇔文字轉換工具",
+  "wt_range_label": "轉換範圍（X 與 Z 的方塊座標；留空表示不限制）",
+  "wt_range_hint": "例如：X 與 Z 都為 -1000 到 1000。與範圍相交的區塊會被整個包含。高度（Y）無法限制。",
+  "wt_err_bad_range": "範圍無效。請輸入整數，且最小值不能大於最大值。"
 }

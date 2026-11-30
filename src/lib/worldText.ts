@@ -7,6 +7,7 @@ import { unzipSync, zipSync, type Zippable } from "fflate";
 /** 画面側で多言語メッセージに対応づけるエラーコード */
 export type WorldTextErrorCode =
   | "bad_request"
+  | "bad_range"
   | "too_large"
   | "busy"
   | "bad_zip"
@@ -42,6 +43,24 @@ export const LIMITS = {
 };
 
 export type Mode = "to-text" | "to-world";
+
+/** 変換範囲（ブロック座標）。"最小..最大"、片側は省略可。空文字は無制限 */
+export type RangeSpec = { x?: string; z?: string };
+
+const SPAN = /^(-?\d{1,9})?\.\.(-?\d{1,9})?$/;
+
+/** 範囲の文字列を検証して、ツールに渡せる形にする。不正なら bad_range */
+export function checkSpan(raw: unknown): string | undefined {
+  if (raw === undefined || raw === null || raw === "") return undefined;
+  if (typeof raw !== "string") throw new WorldTextError("bad_range", 400);
+  const m = SPAN.exec(raw.trim());
+  if (!m) throw new WorldTextError("bad_range", 400);
+  if (m[1] === undefined && m[2] === undefined) return undefined;
+  if (m[1] !== undefined && m[2] !== undefined && Number(m[1]) > Number(m[2])) {
+    throw new WorldTextError("bad_range", 400);
+  }
+  return raw.trim();
+}
 
 let active = 0;
 
@@ -202,6 +221,7 @@ export async function convert(
   zip: Uint8Array,
   layout: "auto" | "legacy" | "dimensions",
   noData = false,
+  range: RangeSpec = {},
 ): Promise<{ zip: Uint8Array; filename: string }> {
   const entries = listEntries(zip);
   const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "world-text-"));
@@ -222,6 +242,8 @@ export async function convert(
       );
       const args = ["to-text", input, output];
       if (noData) args.push("--no-data");
+      if (range.x) args.push("--x", range.x);
+      if (range.z) args.push("--z", range.z);
       await runCli(args, tempRoot);
       return { zip: await collect(output, "world-text"), filename: "world-text.zip" };
     }

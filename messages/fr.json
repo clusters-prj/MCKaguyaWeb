@@ -394,5 +394,8 @@
   "archive_contribute_step5": "Quand la validation (validate) indique OK, ouvrez une Pull Request. Des vérifications automatiques s’exécutent aussi.",
   "archive_contribute_note": "Envoyez de petits changements limités à une zone. Modifier le même endroit en même temps provoque des conflits ; avant de commencer un gros travail, le plus sûr est d’annoncer la zone dans une Issue.",
   "archive_contribute_link": "Dépôt pour contribuer (GitHub)",
-  "archive_contribute_tool": "Convertisseur monde ⇔ texte"
+  "archive_contribute_tool": "Convertisseur monde ⇔ texte",
+  "wt_range_label": "Plage à convertir (coordonnées de bloc X et Z ; vide = sans limite)",
+  "wt_range_hint": "Exemple : de -1000 à 1000 en X et en Z. Les chunks qui touchent la plage sont inclus en entier. La hauteur (Y) ne peut pas être limitée.",
+  "wt_err_bad_range": "La plage n’est pas valide. Saisissez des entiers, le minimum ne devant pas dépasser le maximum."
 }

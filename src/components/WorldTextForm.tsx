@@ -6,11 +6,22 @@ const MAX_UPLOAD = 64 * 1024 * 1024;
 
 type Status = "idle" | "working" | "done" | "error";
 
+/** 最小・最大の入力を "最小..最大" にする。両方空なら ""（無制限）、不正なら null */
+function spanOf(min: string, max: string): string | null {
+  const a = min.trim();
+  const b = max.trim();
+  if (a === "" && b === "") return "";
+  if ((a !== "" && !/^-?\d{1,9}$/.test(a)) || (b !== "" && !/^-?\d{1,9}$/.test(b))) return null;
+  if (a !== "" && b !== "" && Number(a) > Number(b)) return null;
+  return `${a}..${b}`;
+}
+
 /** labels のキーは messages の wt_ 接頭辞を除いたもの（err_* はエラーコードに対応） */
 export function WorldTextForm({ labels }: { labels: Record<string, string> }) {
   const [mode, setMode] = useState<"to-text" | "to-world">("to-text");
   const [layout, setLayout] = useState("auto");
   const [noData, setNoData] = useState(true);
+  const [range, setRange] = useState({ xMin: "", xMax: "", zMin: "", zMax: "" });
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const [detail, setDetail] = useState("");
@@ -39,7 +50,14 @@ export function WorldTextForm({ labels }: { labels: Record<string, string> }) {
     body.set("mode", mode);
     body.set("file", file);
     if (mode === "to-world") body.set("layout", layout);
-    if (mode === "to-text") body.set("noData", noData ? "1" : "0");
+    if (mode === "to-text") {
+      body.set("noData", noData ? "1" : "0");
+      const x = spanOf(range.xMin, range.xMax);
+      const z = spanOf(range.zMin, range.zMax);
+      if (x === null || z === null) return fail(labels.err_bad_range);
+      if (x) body.set("x", x);
+      if (z) body.set("z", z);
+    }
 
     let res: Response;
     try {
@@ -127,6 +145,41 @@ export function WorldTextForm({ labels }: { labels: Record<string, string> }) {
             {labels.opt_nodata}
           </label>
         </p>
+      )}
+
+      {mode === "to-text" && (
+        <fieldset disabled={status === "working"}>
+          <legend>{labels.range_label}</legend>
+          {(["x", "z"] as const).map((axis) => {
+            const lo = axis === "x" ? "xMin" : "zMin";
+            const hi = axis === "x" ? "xMax" : "zMax";
+            return (
+              <div key={axis} className="wt-range">
+                <strong>{axis.toUpperCase()}</strong>{" "}
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  step={1}
+                  placeholder="-1000"
+                  aria-label={`${axis.toUpperCase()} min`}
+                  value={range[lo]}
+                  onChange={(e) => setRange({ ...range, [lo]: e.target.value })}
+                />{" "}
+                〜{" "}
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  step={1}
+                  placeholder="1000"
+                  aria-label={`${axis.toUpperCase()} max`}
+                  value={range[hi]}
+                  onChange={(e) => setRange({ ...range, [hi]: e.target.value })}
+                />
+              </div>
+            );
+          })}
+          <small>{labels.range_hint}</small>
+        </fieldset>
       )}
 
       {mode === "to-world" && (

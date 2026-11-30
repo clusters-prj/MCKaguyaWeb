@@ -394,5 +394,8 @@
   "archive_contribute_step5": "检查（validate）显示 OK 后，提交 Pull Request。自动检查也会运行。",
   "archive_contribute_note": "请以较小的单位、限定区域提交。同时编辑同一位置会产生冲突；开始较大的工作前，最好先在 Issue 中声明区域。",
   "archive_contribute_link": "贡献用仓库（GitHub）",
-  "archive_contribute_tool": "世界⇔文本转换工具"
+  "archive_contribute_tool": "世界⇔文本转换工具",
+  "wt_range_label": "转换范围（X 和 Z 的方块坐标；留空表示不限制）",
+  "wt_range_hint": "例如：X 和 Z 都为 -1000 到 1000。与范围相交的区块会被整个包含。高度（Y）无法限制。",
+  "wt_err_bad_range": "范围无效。请输入整数，并且最小值不能大于最大值。"
 }

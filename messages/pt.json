@@ -394,5 +394,8 @@
   "archive_contribute_step5": "Quando a validação (validate) mostrar OK, abra um Pull Request. Verificações automáticas também são executadas.",
   "archive_contribute_note": "Envie alterações pequenas e limitadas a uma área. Editar o mesmo lugar ao mesmo tempo causa conflitos; antes de começar um trabalho grande, o mais seguro é anunciar a área em uma Issue.",
   "archive_contribute_link": "Repositório para contribuir (GitHub)",
-  "archive_contribute_tool": "Conversor mundo ⇔ texto"
+  "archive_contribute_tool": "Conversor mundo ⇔ texto",
+  "wt_range_label": "Intervalo a converter (coordenadas de bloco X e Z; em branco = sem limite)",
+  "wt_range_hint": "Exemplo: de -1000 a 1000 em X e em Z. Os chunks que tocam o intervalo são incluídos inteiros. A altura (Y) não pode ser limitada.",
+  "wt_err_bad_range": "O intervalo é inválido. Informe números inteiros e o mínimo não pode ser maior que o máximo."
 }

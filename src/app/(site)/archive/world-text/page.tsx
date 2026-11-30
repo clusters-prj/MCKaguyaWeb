@@ -9,7 +9,8 @@ export const generateMetadata = () =>
 const FORM_KEYS = [
   "form_mode", "mode_to_text", "mode_to_world", "file_label", "layout_label",
   "layout_auto", "layout_legacy", "layout_dimensions", "submit", "working",
-  "done", "download", "no_file", "detail_label", "opt_nodata",
+  "done", "download", "no_file", "detail_label", "opt_nodata", "range_label", "range_hint",
+  "err_bad_range",
   "err_bad_request", "err_too_large", "err_busy", "err_bad_zip", "err_no_world",
   "err_no_text", "err_failed", "err_timeout", "err_output_too_large", "err_network",
 ] as const;
@@ -19,6 +20,9 @@ const css = `
 .wt-form fieldset label { display: block; margin: 4px 0; }
 .wt-form button { padding: 8px 20px; cursor: pointer; }
 .wt-form button:disabled { cursor: wait; opacity: .6; }
+.wt-form .wt-range { margin: 4px 0; }
+.wt-form .wt-range input { width: 8em; }
+.wt-form fieldset small { display: block; margin-top: 6px; }
 .wt-status { min-height: 1.5em; margin-top: 8px; }
 .wt-error { color: #c0392b; }
 .wt-done { color: #2e7d32; }
