@@ -395,7 +395,6 @@
   "archive_contribute_note": "Please send small changes limited to one area. Editing the same place at the same time causes conflicts; before starting a large piece of work, it is safest to announce the area in an Issue.",
   "archive_contribute_link": "Repository for contributions (GitHub)",
   "archive_contribute_tool": "World ⇔ Text Converter",
-  "wt_range_label": "Range to convert (X and Z block coordinates; leave blank for no limit)",
-  "wt_range_hint": "Example: -1000 to 1000 for both X and Z. Chunks that touch the range are included whole. Height (Y) cannot be limited.",
-  "wt_err_bad_range": "The range is invalid. Enter integers, and make the minimum no greater than the maximum."
+  "wt_range_fixed": "This tool only converts the area where both X and Z are between -1000 and 1000 (block coordinates). Chunks that touch the area are included whole; anything outside is not converted.",
+  "wt_err_out_of_range": "The data contains chunks outside the allowed area (X and Z both from -1000 to 1000). Please keep only data inside the area and try again."
 }

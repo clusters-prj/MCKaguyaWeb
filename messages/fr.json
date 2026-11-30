@@ -395,7 +395,6 @@
   "archive_contribute_note": "Envoyez de petits changements limités à une zone. Modifier le même endroit en même temps provoque des conflits ; avant de commencer un gros travail, le plus sûr est d’annoncer la zone dans une Issue.",
   "archive_contribute_link": "Dépôt pour contribuer (GitHub)",
   "archive_contribute_tool": "Convertisseur monde ⇔ texte",
-  "wt_range_label": "Plage à convertir (coordonnées de bloc X et Z ; vide = sans limite)",
-  "wt_range_hint": "Exemple : de -1000 à 1000 en X et en Z. Les chunks qui touchent la plage sont inclus en entier. La hauteur (Y) ne peut pas être limitée.",
-  "wt_err_bad_range": "La plage n’est pas valide. Saisissez des entiers, le minimum ne devant pas dépasser le maximum."
+  "wt_range_fixed": "Cet outil ne convertit que la zone où X et Z sont tous deux compris entre -1000 et 1000 (coordonnées de bloc). Les chunks qui touchent la zone sont inclus en entier ; ce qui est en dehors n’est pas converti.",
+  "wt_err_out_of_range": "Les données contiennent des chunks en dehors de la zone autorisée (X et Z de -1000 à 1000). Ne conservez que les données de la zone et réessayez."
 }

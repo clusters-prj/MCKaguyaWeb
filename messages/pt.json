@@ -395,7 +395,6 @@
   "archive_contribute_note": "Envie alterações pequenas e limitadas a uma área. Editar o mesmo lugar ao mesmo tempo causa conflitos; antes de começar um trabalho grande, o mais seguro é anunciar a área em uma Issue.",
   "archive_contribute_link": "Repositório para contribuir (GitHub)",
   "archive_contribute_tool": "Conversor mundo ⇔ texto",
-  "wt_range_label": "Intervalo a converter (coordenadas de bloco X e Z; em branco = sem limite)",
-  "wt_range_hint": "Exemplo: de -1000 a 1000 em X e em Z. Os chunks que tocam o intervalo são incluídos inteiros. A altura (Y) não pode ser limitada.",
-  "wt_err_bad_range": "O intervalo é inválido. Informe números inteiros e o mínimo não pode ser maior que o máximo."
+  "wt_range_fixed": "Esta ferramenta só converte a área em que X e Z estão entre -1000 e 1000 (coordenadas de bloco). Os chunks que tocam a área são incluídos inteiros; o que estiver fora não é convertido.",
+  "wt_err_out_of_range": "Os dados contêm chunks fora da área permitida (X e Z de -1000 a 1000). Mantenha apenas os dados da área e tente novamente."
 }

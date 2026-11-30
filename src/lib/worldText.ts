@@ -7,7 +7,7 @@ import { unzipSync, zipSync, type Zippable } from "fflate";
 /** 画面側で多言語メッセージに対応づけるエラーコード */
 export type WorldTextErrorCode =
   | "bad_request"
-  | "bad_range"
+  | "out_of_range"
   | "too_large"
   | "busy"
   | "bad_zip"
@@ -44,23 +44,12 @@ export const LIMITS = {
 
 export type Mode = "to-text" | "to-world";
 
-/** 変換範囲（ブロック座標）。"最小..最大"、片側は省略可。空文字は無制限 */
-export type RangeSpec = { x?: string; z?: string };
-
-const SPAN = /^(-?\d{1,9})?\.\.(-?\d{1,9})?$/;
-
-/** 範囲の文字列を検証して、ツールに渡せる形にする。不正なら bad_range */
-export function checkSpan(raw: unknown): string | undefined {
-  if (raw === undefined || raw === null || raw === "") return undefined;
-  if (typeof raw !== "string") throw new WorldTextError("bad_range", 400);
-  const m = SPAN.exec(raw.trim());
-  if (!m) throw new WorldTextError("bad_range", 400);
-  if (m[1] === undefined && m[2] === undefined) return undefined;
-  if (m[1] !== undefined && m[2] !== undefined && Number(m[1]) > Number(m[2])) {
-    throw new WorldTextError("bad_range", 400);
-  }
-  return raw.trim();
-}
+/**
+ * 変換できる範囲（ブロック座標、両端を含む。範囲にかかるチャンクは丸ごと含む）。
+ * 利用者は変更できない。ワールド→テキストはこの範囲だけを出力し、
+ * テキスト→ワールドは範囲外のチャンクが入っていれば拒否する。
+ */
+export const FIXED_RANGE = { x: "-1000..1000", z: "-1000..1000" } as const;
 
 let active = 0;
 
@@ -186,7 +175,9 @@ function runCli(args: string[], tempRoot: string): Promise<void> {
         .replace(/^エラー:\s*/m, "")
         .trim()
         .slice(0, 400);
-      reject(new WorldTextError("failed", 422, detail));
+      // 範囲外のチャンクを含むテキストは、専用のエラーにする
+      const errorCode: WorldTextErrorCode = /許可された範囲の外/.test(stderr) ? "out_of_range" : "failed";
+      reject(new WorldTextError(errorCode, 422, errorCode === "failed" ? detail : undefined));
     });
   });
 }
@@ -221,7 +212,6 @@ export async function convert(
   zip: Uint8Array,
   layout: "auto" | "legacy" | "dimensions",
   noData = false,
-  range: RangeSpec = {},
 ): Promise<{ zip: Uint8Array; filename: string }> {
   const entries = listEntries(zip);
   const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "world-text-"));
@@ -242,8 +232,7 @@ export async function convert(
       );
       const args = ["to-text", input, output];
       if (noData) args.push("--no-data");
-      if (range.x) args.push("--x", range.x);
-      if (range.z) args.push("--z", range.z);
+      args.push("--x", FIXED_RANGE.x, "--z", FIXED_RANGE.z);
       await runCli(args, tempRoot);
       return { zip: await collect(output, "world-text"), filename: "world-text.zip" };
     }
@@ -251,7 +240,7 @@ export async function convert(
     const root = findRoot(entries, "world.json");
     if (root === null) throw new WorldTextError("no_text", 422);
     await extract(zip, entries, root, (rel) => TEXT_FILE.test(rel), input);
-    const args = ["to-world", input, output];
+    const args = ["to-world", input, output, "--x", FIXED_RANGE.x, "--z", FIXED_RANGE.z];
     if (layout !== "auto") args.push("--layout", layout);
     await runCli(args, tempRoot);
     // 統合版は .mcworld（zipの直下に level.dat と db/ を置く）、Java版は world フォルダごとのzip

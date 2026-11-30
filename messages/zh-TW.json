@@ -395,7 +395,6 @@
   "archive_contribute_note": "請以較小的單位、限定區域提交。同時編輯同一位置會產生衝突；開始較大的工作前，最好先在 Issue 中宣告區域。",
   "archive_contribute_link": "貢獻用儲存庫（GitHub）",
   "archive_contribute_tool": "世界⇔文字轉換工具",
-  "wt_range_label": "轉換範圍（X 與 Z 的方塊座標；留空表示不限制）",
-  "wt_range_hint": "例如：X 與 Z 都為 -1000 到 1000。與範圍相交的區塊會被整個包含。高度（Y）無法限制。",
-  "wt_err_bad_range": "範圍無效。請輸入整數，且最小值不能大於最大值。"
+  "wt_range_fixed": "本工具只轉換 X 與 Z 均在 -1000 到 1000（方塊座標）範圍內的區域。與該範圍相交的區塊會被整個包含，範圍之外不會被轉換。",
+  "wt_err_out_of_range": "資料中包含允許範圍（X 與 Z 均為 -1000 到 1000）之外的區塊。請只保留範圍內的資料後重試。"
 }

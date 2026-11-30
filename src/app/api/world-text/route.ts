@@ -2,7 +2,6 @@ import {
   LIMITS,
   WorldTextError,
   acquire,
-  checkSpan,
   convert,
   type Mode,
 } from "@/lib/worldText";
@@ -19,7 +18,7 @@ const json = (status: number, body: Record<string, unknown>) =>
  *   file:   zipファイル
  *   layout: to-world のみ。"auto" | "legacy" | "dimensions"
  *   noData: to-text のみ。"1" でマップなどの大きなデータを含めない
- *   x, z:   to-text のみ。変換する範囲（ブロック座標）。"-1000..1000"、片側は省略可、空は無制限
+ * 変換する範囲は X・Z とも -1000〜1000 に固定（FIXED_RANGE）。クライアントからは変更できない。
  * 成功すると変換結果のzipを返す。失敗は { error: コード, detail?: 文 } のJSON。
  */
 export async function POST(req: Request) {
@@ -48,15 +47,11 @@ export async function POST(req: Request) {
     if (!(file instanceof File) || file.size === 0) throw new WorldTextError("bad_request", 400);
     if (file.size > LIMITS.upload) throw new WorldTextError("too_large", 413);
 
-    // 範囲は検証してから子プロセスに渡す（コマンド引数にするので、整数と ".." だけを通す）
-    const range = mode === "to-text" ? { x: checkSpan(form.get("x")), z: checkSpan(form.get("z")) } : {};
-
     const result = await convert(
       mode as Mode,
       new Uint8Array(await file.arrayBuffer()),
       layout,
       form.get("noData") === "1",
-      range,
     );
     return new Response(result.zip as BodyInit, {
       headers: {
