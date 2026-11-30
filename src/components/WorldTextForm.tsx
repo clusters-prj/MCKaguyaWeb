@@ -113,7 +113,8 @@ export function WorldTextForm({ labels }: { labels: Record<string, string> }) {
           <input
             type="file"
             name="file"
-            accept=".zip,.mcworld,application/zip"
+            // accept は付けない: iOS は、OSが知らない拡張子(.mcworld)を accept に書くと、そのファイルを選べなくする。
+            // 中身はサーバー側でzipとして検証する。
             disabled={status === "working"}
             required
           />
