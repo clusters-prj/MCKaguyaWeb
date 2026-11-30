@@ -71,7 +71,7 @@ function safeName(raw: string): string | null {
   const name = raw.replace(/\\/g, "/");
   if (!name || name.startsWith("/") || /^[A-Za-z]:/.test(name)) return null;
   const parts = name.split("/");
-  if (parts.some((p) => p === ".." || p === "." )) return null;
+  if (parts.some((p) => p === ".." || p === ".")) return null;
   if (parts.includes("")) return null; // 末尾が "/"（ディレクトリ）や "//" を含むもの
   return parts.join("/");
 }
@@ -83,7 +83,8 @@ function listEntries(zip: Uint8Array): EntryInfo[] {
   try {
     unzipSync(zip, {
       filter: (f) => {
-        if (out.length >= LIMITS.entries) throw new WorldTextError("too_large", 413);
+        if (out.length >= LIMITS.entries)
+          throw new WorldTextError("too_large", 413);
         const name = safeName(f.name);
         if (name) out.push({ raw: f.name, name, size: f.originalSize });
         return false; // 一覧だけ取る（展開しない）
@@ -110,8 +111,10 @@ function findRoot(entries: EntryInfo[], marker: string): string | null {
 
 const WORLD_FILE = /\.(mca|mcc|dat)$/;
 /** 統合版(Bedrock)のワールドで必要なファイル（ルートからの相対パス） */
-const BEDROCK_FILE = /^(db\/(CURRENT|MANIFEST-\d+|\d+\.(ldb|log|sst))|levelname\.txt|world_(behavior|resource)_packs\.json)$/;
-const WORLD_SKIP = /(^|\/)(playerdata|stats|advancements|poi|session\.lock)(\/|$)/;
+const BEDROCK_FILE =
+  /^(db\/(CURRENT|MANIFEST-\d+|\d+\.(ldb|log|sst))|levelname\.txt|world_(behavior|resource)_packs\.json)$/;
+const WORLD_SKIP =
+  /(^|\/)(playerdata|stats|advancements|poi|session\.lock)(\/|$)/;
 const TEXT_FILE = /\.(json|snbt|txt)$/;
 
 async function extract(
@@ -176,8 +179,16 @@ function runCli(args: string[], tempRoot: string): Promise<void> {
         .trim()
         .slice(0, 400);
       // 範囲外のチャンクを含むテキストは、専用のエラーにする
-      const errorCode: WorldTextErrorCode = /許可された範囲の外/.test(stderr) ? "out_of_range" : "failed";
-      reject(new WorldTextError(errorCode, 422, errorCode === "failed" ? detail : undefined));
+      const errorCode: WorldTextErrorCode = /許可された範囲の外/.test(stderr)
+        ? "out_of_range"
+        : "failed";
+      reject(
+        new WorldTextError(
+          errorCode,
+          422,
+          errorCode === "failed" ? detail : undefined,
+        ),
+      );
     });
   });
 }
@@ -195,10 +206,14 @@ async function collect(dir: string, topFolder: string): Promise<Uint8Array> {
       } else if (ent.isFile()) {
         const data = await fs.readFile(full);
         total += data.length;
-        if (total > LIMITS.output) throw new WorldTextError("output_too_large", 413);
+        if (total > LIMITS.output)
+          throw new WorldTextError("output_too_large", 413);
         // .mca / .dat は中身がすでに圧縮されているので再圧縮しない
         const already = /\.(mca|mcc|dat|ldb)$/.test(ent.name);
-        zippable[topFolder ? `${topFolder}/${r}` : r] = [new Uint8Array(data), { level: already ? 0 : 6 }];
+        zippable[topFolder ? `${topFolder}/${r}` : r] = [
+          new Uint8Array(data),
+          { level: already ? 0 : 6 },
+        ];
       }
     }
   };
@@ -227,24 +242,42 @@ export async function convert(
         zip,
         entries,
         root,
-        (rel) => (WORLD_FILE.test(rel) && !WORLD_SKIP.test(rel)) || BEDROCK_FILE.test(rel),
+        (rel) =>
+          (WORLD_FILE.test(rel) && !WORLD_SKIP.test(rel)) ||
+          BEDROCK_FILE.test(rel),
         input,
       );
       const args = ["to-text", input, output];
       if (noData) args.push("--no-data");
       args.push("--x", FIXED_RANGE.x, "--z", FIXED_RANGE.z);
       await runCli(args, tempRoot);
-      return { zip: await collect(output, "world-text"), filename: "world-text.zip" };
+      return {
+        zip: await collect(output, "world-text"),
+        filename: "world-text.zip",
+      };
     }
 
     const root = findRoot(entries, "world.json");
     if (root === null) throw new WorldTextError("no_text", 422);
     await extract(zip, entries, root, (rel) => TEXT_FILE.test(rel), input);
-    const args = ["to-world", input, output, "--x", FIXED_RANGE.x, "--z", FIXED_RANGE.z];
+    const args = [
+      "to-world",
+      input,
+      output,
+      "--x",
+      FIXED_RANGE.x,
+      "--z",
+      FIXED_RANGE.z,
+    ];
     if (layout !== "auto") args.push("--layout", layout);
     await runCli(args, tempRoot);
     // 統合版は .mcworld（zipの直下に level.dat と db/ を置く）、Java版は world フォルダごとのzip
-    if (await fs.stat(path.join(output, "db", "CURRENT")).then(() => true, () => false)) {
+    if (
+      await fs.stat(path.join(output, "db", "CURRENT")).then(
+        () => true,
+        () => false,
+      )
+    ) {
       return { zip: await collect(output, ""), filename: "world.mcworld" };
     }
     return { zip: await collect(output, "world"), filename: "world.zip" };

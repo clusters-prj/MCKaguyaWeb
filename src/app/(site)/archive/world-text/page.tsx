@@ -7,12 +7,33 @@ export const generateMetadata = () =>
   pageMetadata("/archive/world-text", "wt_page_title", "wt_intro");
 
 const FORM_KEYS = [
-  "form_mode", "mode_to_text", "mode_to_world", "file_label", "layout_label",
-  "layout_auto", "layout_legacy", "layout_dimensions", "submit", "working",
-  "done", "download", "no_file", "detail_label", "opt_nodata", "range_fixed",
+  "form_mode",
+  "mode_to_text",
+  "mode_to_world",
+  "file_label",
+  "layout_label",
+  "layout_auto",
+  "layout_legacy",
+  "layout_dimensions",
+  "submit",
+  "working",
+  "done",
+  "download",
+  "no_file",
+  "detail_label",
+  "opt_nodata",
+  "range_fixed",
   "err_out_of_range",
-  "err_bad_request", "err_too_large", "err_busy", "err_bad_zip", "err_no_world",
-  "err_no_text", "err_failed", "err_timeout", "err_output_too_large", "err_network",
+  "err_bad_request",
+  "err_too_large",
+  "err_busy",
+  "err_bad_zip",
+  "err_no_world",
+  "err_no_text",
+  "err_failed",
+  "err_timeout",
+  "err_output_too_large",
+  "err_network",
 ] as const;
 
 const css = `

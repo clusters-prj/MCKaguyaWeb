@@ -28,8 +28,10 @@ export async function POST(req: Request) {
 
     // 大きすぎる本体を読み込む前に弾く（長さが分からないリクエストも断る）
     const length = Number(req.headers.get("content-length"));
-    if (!Number.isFinite(length) || length <= 0) throw new WorldTextError("bad_request", 411);
-    if (length > LIMITS.upload + 1024 * 1024) throw new WorldTextError("too_large", 413);
+    if (!Number.isFinite(length) || length <= 0)
+      throw new WorldTextError("bad_request", 411);
+    if (length > LIMITS.upload + 1024 * 1024)
+      throw new WorldTextError("too_large", 413);
 
     let form: FormData;
     try {
@@ -40,11 +42,13 @@ export async function POST(req: Request) {
     const mode = form.get("mode");
     const file = form.get("file");
     const layout = form.get("layout") ?? "auto";
-    if (mode !== "to-text" && mode !== "to-world") throw new WorldTextError("bad_request", 400);
+    if (mode !== "to-text" && mode !== "to-world")
+      throw new WorldTextError("bad_request", 400);
     if (layout !== "auto" && layout !== "legacy" && layout !== "dimensions") {
       throw new WorldTextError("bad_request", 400);
     }
-    if (!(file instanceof File) || file.size === 0) throw new WorldTextError("bad_request", 400);
+    if (!(file instanceof File) || file.size === 0)
+      throw new WorldTextError("bad_request", 400);
     if (file.size > LIMITS.upload) throw new WorldTextError("too_large", 413);
 
     const result = await convert(
@@ -63,7 +67,10 @@ export async function POST(req: Request) {
     });
   } catch (e) {
     if (e instanceof WorldTextError) {
-      return json(e.status, { error: e.code, ...(e.detail ? { detail: e.detail } : {}) });
+      return json(e.status, {
+        error: e.code,
+        ...(e.detail ? { detail: e.detail } : {}),
+      });
     }
     console.error("world-text:", e);
     return json(500, { error: "failed" });

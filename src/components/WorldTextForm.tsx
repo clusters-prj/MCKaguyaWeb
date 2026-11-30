@@ -14,7 +14,10 @@ export function WorldTextForm({ labels }: { labels: Record<string, string> }) {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const [detail, setDetail] = useState("");
-  const [download, setDownload] = useState<{ url: string; name: string } | null>(null);
+  const [download, setDownload] = useState<{
+    url: string;
+    name: string;
+  } | null>(null);
 
   const fail = (text: string, more = "") => {
     setStatus("error");
@@ -24,7 +27,9 @@ export function WorldTextForm({ labels }: { labels: Record<string, string> }) {
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const input = e.currentTarget.elements.namedItem("file") as HTMLInputElement;
+    const input = e.currentTarget.elements.namedItem(
+      "file",
+    ) as HTMLInputElement;
     const file = input.files?.[0];
     if (!file) return fail(labels.no_file);
     if (file.size > MAX_UPLOAD) return fail(labels.err_too_large);
@@ -157,7 +162,11 @@ export function WorldTextForm({ labels }: { labels: Record<string, string> }) {
         </button>
       </p>
 
-      <div role="status" aria-live="polite" className={`wt-status wt-${status}`}>
+      <div
+        role="status"
+        aria-live="polite"
+        className={`wt-status wt-${status}`}
+      >
         {message}
         {detail && (
           <>
