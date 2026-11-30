@@ -35,8 +35,8 @@ export const LIMITS = {
   entries: 20000,
   /** 変換結果のzipの上限（展開前の合計） */
   output: 300 * 1024 * 1024,
-  /** 変換1回の制限時間 */
-  timeoutMs: 120_000,
+  /** 変換1回の制限時間（Cloudflare経由は約100秒で切られるので、それより前に打ち切る） */
+  timeoutMs: 90_000,
   /** 同時に処理するリクエスト数（アップロード中も含む） */
   active: 2,
 };
@@ -101,8 +101,10 @@ function findRoot(entries: EntryInfo[], marker: string): string | null {
 }
 
 const WORLD_FILE = /\.(mca|mcc|dat)$/;
+/** 統合版(Bedrock)のワールドで必要なファイル（ルートからの相対パス） */
+const BEDROCK_FILE = /^(db\/(CURRENT|MANIFEST-\d+|\d+\.(ldb|log|sst))|levelname\.txt|world_(behavior|resource)_packs\.json)$/;
 const WORLD_SKIP = /(^|\/)(playerdata|stats|advancements|poi|session\.lock)(\/|$)/;
-const TEXT_FILE = /\.(json|snbt)$/;
+const TEXT_FILE = /\.(json|snbt|txt)$/;
 
 async function extract(
   zip: Uint8Array,
@@ -170,6 +172,7 @@ function runCli(args: string[], tempRoot: string): Promise<void> {
   });
 }
 
+/** topFolder が空なら、zipの直下にファイルを置く（.mcworld はこの形） */
 async function collect(dir: string, topFolder: string): Promise<Uint8Array> {
   const zippable: Zippable = {};
   let total = 0;
@@ -184,8 +187,8 @@ async function collect(dir: string, topFolder: string): Promise<Uint8Array> {
         total += data.length;
         if (total > LIMITS.output) throw new WorldTextError("output_too_large", 413);
         // .mca / .dat は中身がすでに圧縮されているので再圧縮しない
-        const already = /\.(mca|mcc|dat)$/.test(ent.name);
-        zippable[`${topFolder}/${r}`] = [new Uint8Array(data), { level: already ? 0 : 6 }];
+        const already = /\.(mca|mcc|dat|ldb)$/.test(ent.name);
+        zippable[topFolder ? `${topFolder}/${r}` : r] = [new Uint8Array(data), { level: already ? 0 : 6 }];
       }
     }
   };
@@ -198,6 +201,7 @@ export async function convert(
   mode: Mode,
   zip: Uint8Array,
   layout: "auto" | "legacy" | "dimensions",
+  noData = false,
 ): Promise<{ zip: Uint8Array; filename: string }> {
   const entries = listEntries(zip);
   const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "world-text-"));
@@ -209,8 +213,16 @@ export async function convert(
     if (mode === "to-text") {
       const root = findRoot(entries, "level.dat");
       if (root === null) throw new WorldTextError("no_world", 422);
-      await extract(zip, entries, root, (rel) => WORLD_FILE.test(rel) && !WORLD_SKIP.test(rel), input);
-      await runCli(["to-text", input, output], tempRoot);
+      await extract(
+        zip,
+        entries,
+        root,
+        (rel) => (WORLD_FILE.test(rel) && !WORLD_SKIP.test(rel)) || BEDROCK_FILE.test(rel),
+        input,
+      );
+      const args = ["to-text", input, output];
+      if (noData) args.push("--no-data");
+      await runCli(args, tempRoot);
       return { zip: await collect(output, "world-text"), filename: "world-text.zip" };
     }
 
@@ -220,6 +232,10 @@ export async function convert(
     const args = ["to-world", input, output];
     if (layout !== "auto") args.push("--layout", layout);
     await runCli(args, tempRoot);
+    // 統合版は .mcworld（zipの直下に level.dat と db/ を置く）、Java版は world フォルダごとのzip
+    if (await fs.stat(path.join(output, "db", "CURRENT")).then(() => true, () => false)) {
+      return { zip: await collect(output, ""), filename: "world.mcworld" };
+    }
     return { zip: await collect(output, "world"), filename: "world.zip" };
   } finally {
     await fs.rm(tempRoot, { recursive: true, force: true });

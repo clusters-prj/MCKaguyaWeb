@@ -129,6 +129,35 @@ export default async function ArchivePage() {
           </p>
         </section>
 
+        <section id="contribute">
+          <h3>{t("archive_contribute_title")}</h3>
+          <p>{t("archive_contribute_info")}</p>
+          <ol>
+            <li>{t("archive_contribute_step1")}</li>
+            <li>{t("archive_contribute_step2")}</li>
+            <li>{t("archive_contribute_step3")}</li>
+            <li>{t("archive_contribute_step4")}</li>
+            <li>{t("archive_contribute_step5")}</li>
+          </ol>
+          <p>{t("archive_contribute_note")}</p>
+          <ul>
+            <li>
+              <a
+                href="https://github.com/swmr71/MinecraftKaguyaWorld"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("archive_contribute_link")}
+              </a>
+            </li>
+            <li>
+              <Link href="/archive/world-text">
+                {t("archive_contribute_tool")}
+              </Link>
+            </li>
+          </ul>
+        </section>
+
         <section id="docs">
           <h3>{t("archive_docs_title")}</h3>
           <p>{t("archive_docs_info")}</p>

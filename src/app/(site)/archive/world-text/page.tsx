@@ -9,7 +9,7 @@ export const generateMetadata = () =>
 const FORM_KEYS = [
   "form_mode", "mode_to_text", "mode_to_world", "file_label", "layout_label",
   "layout_auto", "layout_legacy", "layout_dimensions", "submit", "working",
-  "done", "download", "no_file", "detail_label",
+  "done", "download", "no_file", "detail_label", "opt_nodata",
   "err_bad_request", "err_too_large", "err_busy", "err_bad_zip", "err_no_world",
   "err_no_text", "err_failed", "err_timeout", "err_output_too_large", "err_network",
 ] as const;
@@ -55,6 +55,7 @@ export default async function WorldTextPage() {
           <p>{t("wt_limits_body")}</p>
           <h3>{t("wt_notes_title")}</h3>
           <p>{t("wt_notes_body")}</p>
+          <p>{t("wt_notes_extra")}</p>
           <p>
             <Link href="/archive">{t("wt_back")}</Link>
           </p>

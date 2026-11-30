@@ -17,6 +17,7 @@ const json = (status: number, body: Record<string, unknown>) =>
  *   mode:   "to-text"（ワールドのzip → テキストのzip）| "to-world"（逆）
  *   file:   zipファイル
  *   layout: to-world のみ。"auto" | "legacy" | "dimensions"
+ *   noData: to-text のみ。"1" でマップなどの大きなデータを含めない
  * 成功すると変換結果のzipを返す。失敗は { error: コード, detail?: 文 } のJSON。
  */
 export async function POST(req: Request) {
@@ -49,6 +50,7 @@ export async function POST(req: Request) {
       mode as Mode,
       new Uint8Array(await file.arrayBuffer()),
       layout,
+      form.get("noData") === "1",
     );
     return new Response(result.zip as BodyInit, {
       headers: {

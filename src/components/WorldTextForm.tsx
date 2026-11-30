@@ -10,6 +10,7 @@ type Status = "idle" | "working" | "done" | "error";
 export function WorldTextForm({ labels }: { labels: Record<string, string> }) {
   const [mode, setMode] = useState<"to-text" | "to-world">("to-text");
   const [layout, setLayout] = useState("auto");
+  const [noData, setNoData] = useState(true);
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const [detail, setDetail] = useState("");
@@ -38,6 +39,7 @@ export function WorldTextForm({ labels }: { labels: Record<string, string> }) {
     body.set("mode", mode);
     body.set("file", file);
     if (mode === "to-world") body.set("layout", layout);
+    if (mode === "to-text") body.set("noData", noData ? "1" : "0");
 
     let res: Response;
     try {
@@ -59,7 +61,10 @@ export function WorldTextForm({ labels }: { labels: Record<string, string> }) {
     }
 
     const blob = await res.blob();
-    const name = mode === "to-text" ? "world-text.zip" : "world.zip";
+    // 統合版の復元結果は .mcworld。サーバーが付けたファイル名をそのまま使う
+    const disposition = res.headers.get("content-disposition") ?? "";
+    const named = /filename="([\w.-]+)"/.exec(disposition)?.[1];
+    const name = named ?? (mode === "to-text" ? "world-text.zip" : "world.zip");
     const url = URL.createObjectURL(blob);
     setDownload({ url, name });
     setStatus("done");
@@ -103,12 +108,26 @@ export function WorldTextForm({ labels }: { labels: Record<string, string> }) {
           <input
             type="file"
             name="file"
-            accept=".zip,application/zip"
+            accept=".zip,.mcworld,application/zip"
             disabled={status === "working"}
             required
           />
         </label>
       </p>
+
+      {mode === "to-text" && (
+        <p>
+          <label>
+            <input
+              type="checkbox"
+              checked={noData}
+              onChange={(e) => setNoData(e.target.checked)}
+              disabled={status === "working"}
+            />{" "}
+            {labels.opt_nodata}
+          </label>
+        </p>
+      )}
 
       {mode === "to-world" && (
         <p>
