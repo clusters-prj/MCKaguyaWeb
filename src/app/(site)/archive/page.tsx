@@ -155,6 +155,11 @@ export default async function ArchivePage() {
               <Link href="/gameinfo/tools">{t("gameinfo_tools_title")}</Link>
             </li>
             <li>
+              <Link href="/archive/world-text">
+                {t("archive_docs_worldtext")}
+              </Link>
+            </li>
+            <li>
               <Link href="/system">{t("archive_docs_system")}</Link>
             </li>
             <li>

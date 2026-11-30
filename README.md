@@ -27,6 +27,9 @@ npm run start   # 本番サーバー（build後。PORT環境変数でポート�
 - `data/homepage.json` — トップページの内容（`tools/editor.php` で編集）
 - `data/members.csv` — 協力者一覧
 - `tools/` — 開発用ツール
+- `vendor/world-text/` — ワールド⇔テキスト変換ツール（MinecraftKaguya リポジトリからのコピー。直接編集しない）
+- `src/app/api/world-text/` — 上記を子プロセスで呼び出す変換API。ページは `/archive/world-text`。
+  アップロードは64MB・展開後400MB・同時2件・1回120秒までに制限し、一時ファイルは変換後すぐ削除する
 
 ## よく使うコマンド
 
