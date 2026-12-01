@@ -28,7 +28,7 @@ npm run start   # 本番サーバー（build後。PORT環境変数でポート�
 - `data/members.csv` — 協力者一覧
 - `tools/` — 開発用ツール
 - `vendor/world-text/` — ワールド⇔テキスト変換ツール（MinecraftKaguya リポジトリからのコピー。直接編集しない）
-- `src/app/api/contribute/` と `/archive/contribute` — ログインなしの投稿。編集した `.mcworld` を、現在のワールド（GitHub リポジトリの main）と
+- `src/app/api/contribute/` と `/archive/contribute` — ログインなしの投稿。統一ファイル（`.worldtext`。テキスト形式のフォルダ全体のzip。変換ページで `.mcworld` から作る。`.mcworld` は受け付けない）を、現在のワールド（GitHub リポジトリの main）と
   比べて、追加・変更されたチャンクだけを取り出し、管理者向けの Pull Request を自動で作る（承認とマージは管理者が GitHub で行う）。
   `git` コマンドと、GitHub への接続が必要。設定は次の環境変数（`src/lib/contribute.ts` の先頭にも記載）:
   - `CONTRIB_GITHUB_TOKEN`（必須。未設定だと「変更を確認」だけ使えて、投稿は 503）: 対象リポジトリの Contents と Pull requests に書き込める

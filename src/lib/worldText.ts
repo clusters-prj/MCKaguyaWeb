@@ -229,6 +229,40 @@ async function collect(dir: string, topFolder: string): Promise<Uint8Array> {
   return zipSync(zippable);
 }
 
+/**
+ * 統一ファイル（.worldtext。テキスト形式のフォルダ全体のzip）を、tempRoot/in に展開して、そのフォルダを返す。
+ * 中身にworld.jsonが無ければ no_text。
+ */
+async function extractUnified(
+  zip: Uint8Array,
+  tempRoot: string,
+): Promise<string> {
+  const entries = listEntries(zip);
+  const input = path.join(tempRoot, "in");
+  await fs.mkdir(input, { recursive: true });
+  const root = findRoot(entries, "world.json");
+  if (root === null) throw new WorldTextError("no_text", 422);
+  await extract(zip, entries, root, (rel) => TEXT_FILE.test(rel), input);
+  return input;
+}
+
+/**
+ * 統一ファイルを展開し、固定範囲で検査（validate）して、チャンクの整形をツールの出力にそろえる（normalize）。
+ * 範囲外のチャンクや壊れたデータがあればエラー。戻り値は展開先のフォルダ。
+ */
+export async function unifiedToValidatedDir(
+  zip: Uint8Array,
+  tempRoot: string,
+): Promise<string> {
+  const input = await extractUnified(zip, tempRoot);
+  await runCli(
+    ["validate", input, "--x", FIXED_RANGE.x, "--z", FIXED_RANGE.z],
+    tempRoot,
+  );
+  await runCli(["normalize", input], tempRoot);
+  return input;
+}
+
 /** zipを受け取り、変換して結果のzipを返す */
 /**
  * ワールドのzip（Java版 / 統合版 .mcworld）を、固定範囲のテキストに変換して output に出力する。
@@ -265,7 +299,11 @@ export async function convert(
   zip: Uint8Array,
   layout: "auto" | "legacy" | "dimensions",
   noData = false,
-): Promise<{ zip: Uint8Array; filename: string }> {
+): Promise<{
+  zip: Uint8Array;
+  filename: string;
+  contentType: string;
+}> {
   const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "world-text-"));
   try {
     const output = path.join(tempRoot, "out");
@@ -274,16 +312,13 @@ export async function convert(
       await worldZipToTextDir(zip, tempRoot, output, noData);
       return {
         zip: await collect(output, "world-text"),
-        filename: "world-text.zip",
+        // 統一ファイル(.worldtext)。中身はテキスト形式のフォルダ全体のzip。拡張子でzipと区別する
+        filename: "world.worldtext",
+        contentType: "application/octet-stream",
       };
     }
 
-    const entries = listEntries(zip);
-    const input = path.join(tempRoot, "in");
-    await fs.mkdir(input);
-    const root = findRoot(entries, "world.json");
-    if (root === null) throw new WorldTextError("no_text", 422);
-    await extract(zip, entries, root, (rel) => TEXT_FILE.test(rel), input);
+    const input = await extractUnified(zip, tempRoot);
     const args = [
       "to-world",
       input,
@@ -302,9 +337,17 @@ export async function convert(
         () => false,
       )
     ) {
-      return { zip: await collect(output, ""), filename: "world.mcworld" };
+      return {
+        zip: await collect(output, ""),
+        filename: "world.mcworld",
+        contentType: "application/zip",
+      };
     }
-    return { zip: await collect(output, "world"), filename: "world.zip" };
+    return {
+      zip: await collect(output, "world"),
+      filename: "world.zip",
+      contentType: "application/zip",
+    };
   } finally {
     await fs.rm(tempRoot, { recursive: true, force: true });
   }

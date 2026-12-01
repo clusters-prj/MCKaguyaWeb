@@ -1,17 +1,19 @@
 import { execFile } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import fs from "node:fs/promises";
+import { isDeepStrictEqual } from "node:util";
 import os from "node:os";
 import path from "node:path";
 import {
   WorldTextError,
-  worldZipToTextDir,
+  unifiedToValidatedDir,
   type WorldTextErrorCode,
 } from "@/lib/worldText";
 
 /**
- * Webからの投稿: 投稿された .mcworld をテキストに変換し、現在のワールド（GitHubリポジトリの main）と比べて、
- * 追加・変更されたチャンクだけを取り出し、管理者向けのPull Requestとして自動で作る。
+ * Webからの投稿: 投稿された統一ファイル（.worldtext。テキスト形式のフォルダ全体のzip）を、固定範囲で検査・整形し、
+ * 現在のワールド（GitHubリポジトリの main）と比べて、追加・変更されたチャンクだけを取り出し、
+ * 管理者向けのPull Requestとして自動で作る。.mcworld は受け付けない（先に変換ページで統一ファイルにする）。
  *
  * 設定（環境変数）:
  *   CONTRIB_GITHUB_TOKEN  PRを作れるトークン（必須。未設定なら「確認」だけ使えて、投稿はできない）
@@ -198,6 +200,17 @@ export type ContribSummary = {
   commandBlockChunks: number;
 };
 
+function sameJson(a: Buffer, b: Buffer): boolean {
+  try {
+    return isDeepStrictEqual(
+      JSON.parse(a.toString("utf8")),
+      JSON.parse(b.toString("utf8")),
+    );
+  } catch {
+    return false;
+  }
+}
+
 async function listFiles(dir: string, rel = ""): Promise<string[]> {
   const out: string[] = [];
   for (const ent of await fs.readdir(path.join(dir, rel), {
@@ -235,7 +248,8 @@ async function diff(
     const theirs = await fs
       .readFile(path.join(baseWorld, rel))
       .catch(() => null);
-    if (theirs && theirs.equals(mine)) continue;
+    // 整形やキーの順番が違うだけ（中身は同じ）なら、変更とは見なさない
+    if (theirs && (theirs.equals(mine) || sameJson(theirs, mine))) continue;
     changed.push({ rel, status: theirs ? "modified" : "added" });
     byDimension[info.dim] = (byDimension[info.dim] ?? 0) + 1;
     if (sample.length < 30) sample.push(info.text);
@@ -332,21 +346,15 @@ export function contribute(
     const baseMeta = await fs
       .readFile(path.join(baseWorld, "world.json"), "utf8")
       .then(
-        (t) => JSON.parse(t) as { edition?: string; noData?: boolean },
+        (t) => JSON.parse(t) as { edition?: string },
         () => null,
       );
     if (!baseMeta) throw new WorldTextError("no_base", 503);
 
     const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "world-contrib-"));
     try {
-      const out = path.join(tempRoot, "out");
-      // 正本と同じ設定（範囲・noData）で出力させるため、正本の world.json を先に置いておく
-      await fs.mkdir(out, { recursive: true });
-      await fs.copyFile(
-        path.join(baseWorld, "world.json"),
-        path.join(out, "world.json"),
-      );
-      await worldZipToTextDir(zip, tempRoot, out, baseMeta.noData === true);
+      // 統一ファイルを展開し、固定範囲で検査(validate)して、整形をそろえる(normalize)
+      const out = await unifiedToValidatedDir(zip, tempRoot);
 
       const mine = JSON.parse(
         await fs.readFile(path.join(out, "world.json"), "utf8"),

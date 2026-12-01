@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ContributeForm } from "@/components/ContributeForm";
 import { getT } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
@@ -36,6 +37,7 @@ const SHARED_ERRORS = [
   "busy",
   "bad_zip",
   "no_world",
+  "no_text",
   "failed",
   "timeout",
   "output_too_large",
@@ -82,8 +84,14 @@ export default async function ContributePage() {
                 {t("contrib_get_latest")}
               </a>
             </li>
-            <li>{t("contrib_step2")}</li>
+            <li>
+              {t("contrib_step2")}{" "}
+              <Link href="/archive/world-text">
+                {t("contrib_convert_link")}
+              </Link>
+            </li>
             <li>{t("contrib_step3")}</li>
+            <li>{t("contrib_step4")}</li>
           </ol>
         </section>
 
