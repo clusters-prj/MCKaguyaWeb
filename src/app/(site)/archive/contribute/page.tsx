@@ -82,7 +82,10 @@ export default async function ContributePage() {
                 rel="noopener noreferrer"
               >
                 {t("contrib_get_latest")}
-              </a>
+              </a>{" "}
+              <Link href="/archive/world-text#phone">
+                {t("contrib_phone_link")}
+              </Link>
             </li>
             <li>
               {t("contrib_step2")}{" "}

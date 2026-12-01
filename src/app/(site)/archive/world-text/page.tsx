@@ -68,6 +68,25 @@ export default async function WorldTextPage() {
           </ol>
         </section>
 
+        <section id="phone">
+          <h3>{t("wt_phone_title")}</h3>
+          <p>{t("wt_phone_intro")}</p>
+          <h4>{t("wt_phone_a_title")}</h4>
+          <ol>
+            <li>{t("wt_phone_a_1")}</li>
+            <li>{t("wt_phone_a_2")}</li>
+            <li>{t("wt_phone_a_ios")}</li>
+            <li>{t("wt_phone_a_android")}</li>
+            <li>{t("wt_phone_a_3")}</li>
+          </ol>
+          <h4>{t("wt_phone_b_title")}</h4>
+          <ul>
+            <li>{t("wt_phone_b_ios")}</li>
+            <li>{t("wt_phone_b_android")}</li>
+          </ul>
+          <p>{t("wt_phone_b_note")}</p>
+        </section>
+
         <section id="convert">
           <WorldTextForm labels={labels} />
         </section>
