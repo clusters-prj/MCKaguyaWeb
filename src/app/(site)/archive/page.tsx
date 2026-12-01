@@ -151,6 +151,11 @@ export default async function ArchivePage() {
               </a>
             </li>
             <li>
+              <Link href="/archive/contribute">
+                {t("archive_contribute_web")}
+              </Link>
+            </li>
+            <li>
               <Link href="/archive/world-text">
                 {t("archive_contribute_tool")}
               </Link>
