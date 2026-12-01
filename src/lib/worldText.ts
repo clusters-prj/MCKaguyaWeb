@@ -59,6 +59,15 @@ export type Mode = "to-text" | "to-world";
  */
 export const FIXED_RANGE = { x: "-1000..1000", z: "-1000..1000" } as const;
 
+/** 扱うディメンション（エンドは対象外）。範囲と同じく、利用者は変更できない */
+export const FIXED_DIMENSIONS = [
+  "minecraft:overworld",
+  "minecraft:the_nether",
+] as const;
+
+/** ツールに渡す `--dimension` の引数列 */
+const dimensionArgs = () => FIXED_DIMENSIONS.flatMap((d) => ["--dimension", d]);
+
 let active = 0;
 
 /** 同時処理数の枠を取る。取れなければ "busy"。戻り値の関数で必ず返すこと */
@@ -187,9 +196,12 @@ function runCli(args: string[], tempRoot: string): Promise<void> {
         .trim()
         .slice(0, 400);
       // 範囲外のチャンクを含むテキストは、専用のエラーにする
-      const errorCode: WorldTextErrorCode = /許可された範囲の外/.test(stderr)
-        ? "out_of_range"
-        : "failed";
+      const errorCode: WorldTextErrorCode =
+        /許可された範囲の外|許可されていないディメンション|world\.json に載っていないディメンション/.test(
+          stderr,
+        )
+          ? "out_of_range"
+          : "failed";
       reject(
         new WorldTextError(
           errorCode,
@@ -256,7 +268,15 @@ export async function unifiedToValidatedDir(
 ): Promise<string> {
   const input = await extractUnified(zip, tempRoot);
   await runCli(
-    ["validate", input, "--x", FIXED_RANGE.x, "--z", FIXED_RANGE.z],
+    [
+      "validate",
+      input,
+      "--x",
+      FIXED_RANGE.x,
+      "--z",
+      FIXED_RANGE.z,
+      ...dimensionArgs(),
+    ],
     tempRoot,
   );
   await runCli(["normalize", input], tempRoot);
@@ -289,7 +309,7 @@ export async function worldZipToTextDir(
   );
   const args = ["to-text", input, output];
   if (noData) args.push("--no-data");
-  args.push("--x", FIXED_RANGE.x, "--z", FIXED_RANGE.z);
+  args.push("--x", FIXED_RANGE.x, "--z", FIXED_RANGE.z, ...dimensionArgs());
   await runCli(args, tempRoot);
 }
 
@@ -327,6 +347,7 @@ export async function convert(
       FIXED_RANGE.x,
       "--z",
       FIXED_RANGE.z,
+      ...dimensionArgs(),
     ];
     if (layout !== "auto") args.push("--layout", layout);
     await runCli(args, tempRoot);

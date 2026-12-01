@@ -5,6 +5,7 @@ import { isDeepStrictEqual } from "node:util";
 import os from "node:os";
 import path from "node:path";
 import {
+  FIXED_DIMENSIONS,
   WorldTextError,
   unifiedToValidatedDir,
   type WorldTextErrorCode,
@@ -244,6 +245,8 @@ async function diff(
   for (const rel of (await listFiles(out)).sort()) {
     const info = label(rel);
     if (!info) continue; // world.json / level.snbt / misc / files は対象外（チャンクだけを取り込む）
+    // 念のため、許可されたディメンション以外は見ない（validate でも弾いている）
+    if (!(FIXED_DIMENSIONS as readonly string[]).includes(info.dim)) continue;
     const mine = await fs.readFile(path.join(out, rel));
     const theirs = await fs
       .readFile(path.join(baseWorld, rel))
