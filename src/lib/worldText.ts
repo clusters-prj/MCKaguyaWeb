@@ -59,11 +59,8 @@ export type Mode = "to-text" | "to-world";
  */
 export const FIXED_RANGE = { x: "-1000..1000", z: "-1000..1000" } as const;
 
-/** 扱うディメンション（エンドは対象外）。範囲と同じく、利用者は変更できない */
-export const FIXED_DIMENSIONS = [
-  "minecraft:overworld",
-  "minecraft:the_nether",
-] as const;
+/** 扱うディメンション（オーバーワールドだけ。ネザーとエンドは対象外）。範囲と同じく、利用者は変更できない */
+export const FIXED_DIMENSIONS = ["minecraft:overworld"] as const;
 
 /** ツールに渡す `--dimension` の引数列 */
 const dimensionArgs = () => FIXED_DIMENSIONS.flatMap((d) => ["--dimension", d]);
