@@ -59,7 +59,7 @@ export async function POST(req: Request) {
     );
     return new Response(result.zip as BodyInit, {
       headers: {
-        "Content-Type": "application/zip",
+        "Content-Type": result.contentType,
         "Content-Disposition": `attachment; filename="${result.filename}"`,
         "Content-Length": String(result.zip.length),
         "Cache-Control": "no-store",
