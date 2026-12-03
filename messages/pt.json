@@ -5,7 +5,7 @@
   "nav_progress": "Progresso da Reconstrução",
   "nav_gameinfo": "Informações do Servidor",
   "nav_contributors": "Lista de Colaboradores",
-  "nav_contact": "Contato e Participação",
+  "nav_contact": "Contato",
   "nav_theme_toggle": "Alternar Tema",
   "nav_menu_aria": "Abrir/Fechar Menu",
   "page_top_aria": "Voltar ao topo",
@@ -441,5 +441,10 @@
   "archive_contribute_web": "Enviar pela web sem GitHub",
   "contrib_convert_link": "Abrir a página do conversor",
   "contrib_phone_link": "Como tirar um mundo do celular (Bedrock)",
-  "contrib_step4": "Confira as alterações e clique em “Enviar estas alterações”. Um administrador vai revisar e incorporar."
+  "contrib_step4": "Confira as alterações e clique em “Enviar estas alterações”. Um administrador vai revisar e incorporar.",
+  "closure_banner": "O projeto MC Tsukuyomi foi encerrado. Esta página foi mantida como estava durante o projeto.",
+  "archive_updates_body": "O estado de cada parte do projeto no encerramento. O registro detalhado continua na página de progresso.",
+  "archive_status_h3": "Situação no encerramento",
+  "archive_gallery_more": "Mostrar todas as imagens",
+  "archive_toc_aria": "Nesta página"
 }

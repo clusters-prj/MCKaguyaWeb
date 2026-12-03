@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ClosureBanner } from "@/components/ClosureBanner";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getT } from "@/lib/i18n";
@@ -34,6 +35,10 @@ export default async function SiteLayout({
         precedence="default"
       />
       <SiteHeader labels={labels} />
+      <ClosureBanner
+        text={t("closure_banner")}
+        linkLabel={t("archive_hero_cta")}
+      />
       {children}
       <SiteFooter />
     </>

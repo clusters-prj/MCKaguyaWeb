@@ -5,7 +5,7 @@
   "nav_progress": "還原進度",
   "nav_gameinfo": "伺服器資訊",
   "nav_contributors": "協作者名單",
-  "nav_contact": "聯絡與加入",
+  "nav_contact": "聯絡我們",
   "nav_theme_toggle": "切換主題",
   "nav_menu_aria": "選單開關",
   "page_top_aria": "回到頁首",
@@ -441,5 +441,10 @@
   "archive_contribute_web": "不使用 GitHub，從網頁投稿",
   "contrib_convert_link": "開啟轉換頁面",
   "contrib_phone_link": "查看如何從手機（基岩版）取出世界",
-  "contrib_step4": "確認變更內容後按下「提交這些變更」。管理員會審核並合併。"
+  "contrib_step4": "確認變更內容後按下「提交這些變更」。管理員會審核並合併。",
+  "closure_banner": "MC月讀製作委員會已結束活動。本頁面保留了活動期間的原始資訊。",
+  "archive_updates_body": "活動結束時各部分的完成情況。詳細記錄保留在重現進度頁面。",
+  "archive_status_h3": "活動結束時的狀況",
+  "archive_gallery_more": "顯示全部圖片",
+  "archive_toc_aria": "本頁目錄"
 }

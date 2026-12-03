@@ -5,7 +5,7 @@
   "nav_progress": "再現進捗",
   "nav_gameinfo": "ゲーム内情報",
   "nav_contributors": "協力者一覧",
-  "nav_contact": "お問い合わせ・参加",
+  "nav_contact": "お問い合わせ",
   "nav_theme_toggle": "デザイン切替",
   "nav_menu_aria": "メニュー開閉",
   "page_top_aria": "ページトップへ戻る",
@@ -441,5 +441,10 @@
   "archive_contribute_web": "GitHubを使わず、Webから投稿する",
   "contrib_convert_link": "変換ページを開く",
   "contrib_phone_link": "スマホ（統合版）からの取り出し方を見る",
-  "contrib_step4": "変更内容を確認して「この内容で投稿する」を押します。管理者が確認して取り込みます。"
+  "contrib_step4": "変更内容を確認して「この内容で投稿する」を押します。管理者が確認して取り込みます。",
+  "closure_banner": "MCツクヨミ制作委員会は活動を終了しました。このページは、活動中の情報をそのまま残しています。",
+  "archive_updates_body": "活動終了時点での、各分野の到達点です。くわしい記録は再現進捗のページに残しています。",
+  "archive_status_h3": "活動終了時の状況",
+  "archive_gallery_more": "すべての画像を表示",
+  "archive_toc_aria": "このページの目次"
 }

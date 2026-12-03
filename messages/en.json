@@ -5,7 +5,7 @@
   "nav_progress": "Progress",
   "nav_gameinfo": "Game Info",
   "nav_contributors": "Contributors",
-  "nav_contact": "Contact / Join Us",
+  "nav_contact": "Contact",
   "nav_theme_toggle": "Toggle Theme",
   "nav_menu_aria": "Toggle menu",
   "page_top_aria": "Back to top",
@@ -441,5 +441,10 @@
   "archive_contribute_web": "Submit from the Web without GitHub",
   "contrib_convert_link": "Open the converter page",
   "contrib_phone_link": "How to get a world out of a phone (Bedrock)",
-  "contrib_step4": "Review the changes and press “Submit these changes”. An admin will review and merge them."
+  "contrib_step4": "Review the changes and press “Submit these changes”. An admin will review and merge them.",
+  "closure_banner": "The MC Tsukuyomi Project has ended. This page is kept as it was while the project was active.",
+  "archive_updates_body": "Where each part of the project stood when we ended. The detailed record remains on the progress page.",
+  "archive_status_h3": "Status at the end",
+  "archive_gallery_more": "Show all images",
+  "archive_toc_aria": "On this page"
 }

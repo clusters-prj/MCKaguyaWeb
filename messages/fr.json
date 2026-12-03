@@ -5,7 +5,7 @@
   "nav_progress": "Progression du projet",
   "nav_gameinfo": "Informations en jeu",
   "nav_contributors": "Contributeurs",
-  "nav_contact": "Contact et participation",
+  "nav_contact": "Contact",
   "nav_theme_toggle": "Changer le thème",
   "nav_menu_aria": "Ouvrir/Fermer le menu",
   "page_top_aria": "Retour en haut de la page",
@@ -441,5 +441,10 @@
   "archive_contribute_web": "Envoyer depuis le web sans GitHub",
   "contrib_convert_link": "Ouvrir la page du convertisseur",
   "contrib_phone_link": "Comment récupérer un monde depuis un téléphone (Bedrock)",
-  "contrib_step4": "Vérifiez les modifications puis cliquez sur « Envoyer ces modifications ». Un administrateur les examinera et les intégrera."
+  "contrib_step4": "Vérifiez les modifications puis cliquez sur « Envoyer ces modifications ». Un administrateur les examinera et les intégrera.",
+  "closure_banner": "Le projet MC Tsukuyomi est terminé. Cette page est conservée telle qu’elle était pendant le projet.",
+  "archive_updates_body": "L’état de chaque partie du projet à sa fin. Le détail reste disponible sur la page d’avancement.",
+  "archive_status_h3": "État à la fin du projet",
+  "archive_gallery_more": "Afficher toutes les images",
+  "archive_toc_aria": "Sur cette page"
 }

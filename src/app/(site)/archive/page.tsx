@@ -24,6 +24,9 @@ function loadDownloads(): Download[] {
   }
 }
 
+/** 最初に並べる枚数。残りは「すべての画像を表示」で開く。 */
+const GALLERY_PREVIEW = 12;
+
 function loadGalleryImages(): string[] {
   try {
     return fs
@@ -41,15 +44,49 @@ const css = `
 .archive-gallery a { display: block; overflow: hidden; border-radius: 6px; line-height: 0; }
 .archive-gallery img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .2s; }
 .archive-gallery a:hover img, .archive-gallery a:focus-visible img { transform: scale(1.04); }
+.archive-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.archive-toc li { margin: 0; }
+.archive-toc a { display: inline-block; padding: 6px 14px; border: 1px solid #ddd6ea; border-radius: 999px; background: #fff; color: #5c50a2; font-size: .84rem; font-weight: 700; text-decoration: none; transition: background .2s, color .2s; }
+.archive-toc a:hover, .archive-toc a:focus-visible { background: #5c50a2; color: #fff; }
+.archive-more { margin-top: 10px; }
+.archive-more > summary { display: inline-block; margin-top: 6px; padding: 8px 18px; border: 1px solid #5c50a2; border-radius: 999px; color: #5c50a2; font-weight: 700; cursor: pointer; list-style: none; }
+.archive-more > summary::-webkit-details-marker { display: none; }
+.archive-more > summary:hover { background: #5c50a2; color: #fff; }
+.archive-more[open] > summary { display: none; }
+.archive-more .archive-gallery { margin-top: 10px; }
 .archive-final .progress-container { margin-bottom: 8px; }
 .progress-bar-bg { background-color: #e0e0e0; border-radius: 8px; height: 20px; width: 100%; overflow: hidden; }
-.progress-bar-fill { background-color: #4caf50; height: 100%; text-align: center; color: white; font-size: 12px; line-height: 20px; }
+.progress-bar-fill { background: linear-gradient(90deg, #6658ad, #cc776c); height: 100%; text-align: center; color: white; font-size: 12px; line-height: 20px; }
 `;
 
 export default async function ArchivePage() {
   const { t } = await getT();
   const images = loadGalleryImages();
   const downloads = loadDownloads();
+  const toc: [string, string][] = [
+    ["gallery", "archive_gallery_title"],
+    ["final", "archive_final_title"],
+    ["history", "archive_history_title"],
+    ["downloads", "archive_download_title"],
+    ["contribute", "archive_contribute_title"],
+    ["docs", "archive_docs_title"],
+  ];
+  const renderImage = (file: string) => (
+    <a
+      key={file}
+      href={`/assets/gallery/${file}`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <img
+        src={`/assets/gallery/${file}`}
+        alt={t("archive_gallery_alt")}
+        width="1280"
+        height="720"
+        loading="lazy"
+      />
+    </a>
+  );
 
   return (
     <>
@@ -59,29 +96,33 @@ export default async function ArchivePage() {
           <h2>{t("archive_heading")}</h2>
           <h3>{t("archive_notice_title")}</h3>
           <p>{t("archive_notice_body")}</p>
+          <nav aria-label={t("archive_toc_aria")}>
+            <ul className="archive-toc">
+              {toc.map(([id, key]) => (
+                <li key={id}>
+                  <a href={`#${id}`}>{t(key)}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </section>
 
         <section id="gallery">
           <h3>{t("archive_gallery_title")}</h3>
           <p>{t("archive_gallery_info")}</p>
           <div className="archive-gallery">
-            {images.map((file) => (
-              <a
-                key={file}
-                href={`/assets/gallery/${file}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  src={`/assets/gallery/${file}`}
-                  alt={t("archive_gallery_alt")}
-                  width="1280"
-                  height="720"
-                  loading="lazy"
-                />
-              </a>
-            ))}
+            {images.slice(0, GALLERY_PREVIEW).map(renderImage)}
           </div>
+          {images.length > GALLERY_PREVIEW && (
+            <details className="archive-more">
+              <summary>
+                {t("archive_gallery_more")} ({images.length})
+              </summary>
+              <div className="archive-gallery">
+                {images.slice(GALLERY_PREVIEW).map(renderImage)}
+              </div>
+            </details>
+          )}
         </section>
 
         <section id="final" className="archive-final">

@@ -5,7 +5,7 @@
   "nav_progress": "复原进度",
   "nav_gameinfo": "游戏内信息",
   "nav_contributors": "协作者列表",
-  "nav_contact": "联系我们 / 加入我们",
+  "nav_contact": "联系我们",
   "nav_theme_toggle": "切换主题",
   "nav_menu_aria": "展开/折叠菜单",
   "page_top_aria": "返回顶部",
@@ -441,5 +441,10 @@
   "archive_contribute_web": "不使用 GitHub，从网页投稿",
   "contrib_convert_link": "打开转换页面",
   "contrib_phone_link": "查看如何从手机（基岩版）取出世界",
-  "contrib_step4": "确认更改内容后点击“提交这些更改”。管理员会审核并合并。"
+  "contrib_step4": "确认更改内容后点击“提交这些更改”。管理员会审核并合并。",
+  "closure_banner": "MC月读制作委员会已结束活动。本页面保留了活动期间的原始信息。",
+  "archive_updates_body": "活动结束时各部分的完成情况。详细记录保留在再现进度页面。",
+  "archive_status_h3": "活动结束时的状况",
+  "archive_gallery_more": "显示全部图片",
+  "archive_toc_aria": "本页目录"
 }

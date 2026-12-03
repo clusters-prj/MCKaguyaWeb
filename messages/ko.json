@@ -5,7 +5,7 @@
   "nav_progress": "재현 진행 상황",
   "nav_gameinfo": "게임 내 정보",
   "nav_contributors": "기여자 목록",
-  "nav_contact": "문의 및 참여",
+  "nav_contact": "문의",
   "nav_theme_toggle": "테마 전환",
   "nav_menu_aria": "메뉴 열기/닫기",
   "page_top_aria": "페이지 상단으로 이동",
@@ -441,5 +441,10 @@
   "archive_contribute_web": "GitHub 없이 웹에서 제출하기",
   "contrib_convert_link": "변환 페이지 열기",
   "contrib_phone_link": "스마트폰(Bedrock)에서 월드 꺼내는 방법 보기",
-  "contrib_step4": "변경 내용을 확인하고 「이 내용으로 제출」을 누릅니다. 관리자가 확인해 반영합니다."
+  "contrib_step4": "변경 내용을 확인하고 「이 내용으로 제출」을 누릅니다. 관리자가 확인해 반영합니다.",
+  "closure_banner": "MC 츠쿠요미 프로젝트는 활동을 종료했습니다. 이 페이지는 활동 당시의 정보를 그대로 남겨 두었습니다.",
+  "archive_updates_body": "활동 종료 시점의 각 분야 도달점입니다. 자세한 기록은 재현 진행 상황 페이지에 남아 있습니다.",
+  "archive_status_h3": "활동 종료 시점의 상황",
+  "archive_gallery_more": "모든 이미지 보기",
+  "archive_toc_aria": "이 페이지의 목차"
 }

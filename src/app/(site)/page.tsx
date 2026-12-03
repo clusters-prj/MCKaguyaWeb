@@ -7,7 +7,7 @@ import { loadHomeContent } from "@/lib/homepage";
 import { pageMetadata } from "@/lib/metadata";
 
 export const generateMetadata = () =>
-  pageMetadata("/", "site_title", "site_description");
+  pageMetadata("/", "site_title", "archive_hero_intro");
 
 const DEFAULT_STEPS = ["路上ライブの道", "ネオン商店街", "川床"];
 
@@ -313,13 +313,13 @@ export default async function HomePage() {
         </div>
         <div className="home-updates__grid">
           <div className="updates-copy reveal-side reveal-side--left">
-            <p className="home-kicker">A PROJECT IN PROGRESS</p>
+            <p className="home-kicker">WHERE WE REACHED</p>
             <h2 id="updates-title">
-              完成までの道のりも、
+              たどり着いた景色も、
               <br />
               <em>この街の一部。</em>
             </h2>
-            <p>{t("site_description")}</p>
+            <p>{t("archive_updates_body")}</p>
             <Link className="home-text-link" href="/progress">
               {t("nav_progress")}
               <span aria-hidden="true">↗</span>
@@ -328,11 +328,11 @@ export default async function HomePage() {
           <div className="updates-panel reveal-side reveal-side--right">
             <div className="updates-panel__head">
               <span>PROJECT STATUS</span>
-              <span className="status-live">
-                <i></i> LIVE LOG
+              <span className="status-live status-live--ended">
+                <i></i> FINAL LOG
               </span>
             </div>
-            <h3>{t("index_status_h3")}</h3>
+            <h3>{t("archive_status_h3")}</h3>
             <ul className="home-status-list">
               {[1, 2, 3, 4].map((n) => (
                 <li key={n}>
@@ -342,7 +342,7 @@ export default async function HomePage() {
               ))}
             </ul>
             <div className="updates-panel__foot">
-              <span>UPDATED WITH THE COMMUNITY</span>
+              <span>BUILT WITH THE COMMUNITY</span>
               <Link href="/progress" aria-label="進捗状況を見る">
                 ↗
               </Link>
