@@ -419,3 +419,4 @@
 /* 「接続方法は こちら」のリンクを暗い背景の上でも読めるようにする */
 .home-join__link{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:.25em}
 .home-join__link:hover,.home-join__link:focus-visible{color:#ffd9b8}
+.status-live--ended i{background:#b9b4c4;box-shadow:0 0 0 4px #b9b4c430}
