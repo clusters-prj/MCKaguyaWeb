@@ -1,3 +1,5 @@
+import { WorldDownloads } from "@/components/WorldDownloads";
+import { WORLD_REPO_URL } from "@/lib/worldRepo";
 import Link from "next/link";
 import { ContributeForm } from "@/components/ContributeForm";
 import { getT } from "@/lib/i18n";
@@ -6,7 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const generateMetadata = () =>
   pageMetadata("/archive/contribute", "contrib_page_title", "contrib_intro");
 
-const REPO_URL = "https://github.com/swmr71/MinecraftKaguyaWorld";
+const REPO_URL = WORLD_REPO_URL;
 
 const LABELS = [
   "file_label",
@@ -70,6 +72,8 @@ export default async function ContributePage() {
           <h2>{t("contrib_heading")}</h2>
           <p>{t("contrib_intro")}</p>
         </section>
+
+        <WorldDownloads />
 
         <section id="usage">
           <h3>{t("contrib_steps_title")}</h3>

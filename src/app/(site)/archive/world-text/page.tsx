@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { WorldDownloads } from "@/components/WorldDownloads";
 import { WorldTextForm } from "@/components/WorldTextForm";
 import { getT } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
@@ -58,6 +59,8 @@ export default async function WorldTextPage() {
           <h2>{t("wt_heading")}</h2>
           <p>{t("wt_intro")}</p>
         </section>
+
+        <WorldDownloads />
 
         <section id="usage">
           <h3>{t("wt_steps_title")}</h3>
