@@ -17,3 +17,5 @@ table th{background:#ece5f2}
 input,textarea,select{background:#fffaf3!important}
 @media(prefers-color-scheme:dark){body{background:linear-gradient(180deg,#efe7df 0,#f6f1eb 300px,#f7f4ee 100%)!important}}
 @media(max-width:768px){body:not(.home-scroll-page)>main section:nth-of-type(odd){background:linear-gradient(135deg,#fff9f0,#f1eaf5)}}
+/* Project closure notice shown on pages kept as they were. */
+.closure-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;margin:0 0 22px;padding:12px 18px;border:1px solid #e6d3cf;border-left:4px solid #cc776c;border-radius:6px;background:#fbf3f1;color:#5a4a55;font-size:.86rem;line-height:1.7}.closure-banner a{flex:none;color:#5c50a2;font-weight:700;text-decoration:none;white-space:nowrap}.closure-banner a:hover{color:#4e438f;text-decoration:underline}
