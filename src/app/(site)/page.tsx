@@ -7,7 +7,7 @@ import { loadHomeContent } from "@/lib/homepage";
 import { pageMetadata } from "@/lib/metadata";
 
 export const generateMetadata = () =>
-  pageMetadata("/", "site_title", "site_description");
+  pageMetadata("/", "site_title", "archive_hero_intro");
 
 const DEFAULT_STEPS = ["路上ライブの道", "ネオン商店街", "川床"];
 
@@ -17,8 +17,8 @@ export default async function HomePage() {
   const { t } = await getT();
   const home = loadHomeContent();
 
-  const heroTitle = home.hero_title || "物語の街を、\n歩ける世界に。";
-  const heroIntro = home.hero_intro || t("index_intro");
+  const heroTitle = t("archive_hero_title");
+  const heroIntro = t("archive_hero_intro");
   const heroImage = `/assets/gallery/${basename(home.hero_image || "1015.webp")}`;
   const heroAlt = home.hero_image_alt || "星の海に浮かぶツクヨミの鳥居と光の道";
   const gallery =
@@ -28,13 +28,16 @@ export default async function HomePage() {
   const steps = gallery
     ? gallery.map((g, i) => g.title || DEFAULT_STEPS[i])
     : DEFAULT_STEPS;
-  const news = home.news?.length
-    ? home.news
-    : [
-        { date: "2026.08.29", text: t("news_3") },
-        { date: "2026.06.30", text: t("news_2") },
-        { date: "2026.06.17", text: t("news_1") },
-      ];
+  const news = [
+    { date: "NOTICE", text: t("archive_news_end") },
+    ...(home.news?.length
+      ? home.news
+      : [
+          { date: "2026.08.29", text: t("news_3") },
+          { date: "2026.06.30", text: t("news_2") },
+          { date: "2026.06.17", text: t("news_1") },
+        ]),
+  ];
 
   preload(heroImage, { as: "image", fetchPriority: "high" });
 
@@ -67,12 +70,12 @@ export default async function HomePage() {
           </h1>
           <p className="home-lead">{heroIntro}</p>
           <div className="home-hero__actions">
-            <Link className="home-button" href="/contact">
-              {t("nav_contact")}
+            <Link className="home-button" href="/archive">
+              {t("archive_hero_cta")}
               <span aria-hidden="true">↗</span>
             </Link>
-            <a className="home-text-link" href="#world">
-              {t("index_status_h3")}
+            <a className="home-text-link" href="#gallery">
+              {t("archive_gallery_title")}
               <span aria-hidden="true">↓</span>
             </a>
           </div>
@@ -310,13 +313,13 @@ export default async function HomePage() {
         </div>
         <div className="home-updates__grid">
           <div className="updates-copy reveal-side reveal-side--left">
-            <p className="home-kicker">A PROJECT IN PROGRESS</p>
+            <p className="home-kicker">WHERE WE REACHED</p>
             <h2 id="updates-title">
-              完成までの道のりも、
+              たどり着いた景色も、
               <br />
               <em>この街の一部。</em>
             </h2>
-            <p>{t("site_description")}</p>
+            <p>{t("archive_updates_body")}</p>
             <Link className="home-text-link" href="/progress">
               {t("nav_progress")}
               <span aria-hidden="true">↗</span>
@@ -325,11 +328,11 @@ export default async function HomePage() {
           <div className="updates-panel reveal-side reveal-side--right">
             <div className="updates-panel__head">
               <span>PROJECT STATUS</span>
-              <span className="status-live">
-                <i></i> LIVE LOG
+              <span className="status-live status-live--ended">
+                <i></i> FINAL LOG
               </span>
             </div>
-            <h3>{t("index_status_h3")}</h3>
+            <h3>{t("archive_status_h3")}</h3>
             <ul className="home-status-list">
               {[1, 2, 3, 4].map((n) => (
                 <li key={n}>
@@ -339,7 +342,7 @@ export default async function HomePage() {
               ))}
             </ul>
             <div className="updates-panel__foot">
-              <span>UPDATED WITH THE COMMUNITY</span>
+              <span>BUILT WITH THE COMMUNITY</span>
               <Link href="/progress" aria-label="進捗状況を見る">
                 ↗
               </Link>
@@ -391,25 +394,18 @@ export default async function HomePage() {
         />
         <div className="home-join__veil"></div>
         <div className="home-join__content reveal-side reveal-side--left">
-          <p className="home-kicker">YOUR NEXT ADVENTURE STARTS HERE</p>
+          <p className="home-kicker">THANK YOU FOR EVERYTHING</p>
           <h2 id="join-title">
-            この世界の続きを、
-            <br />
-            <em>一緒につくろう。</em>
+            <em>{t("archive_thanks_title")}</em>
           </h2>
-          <p>
-            {t("contact_discord_info")}{" "}
-            <Link className="home-join__link" href="/gameinfo/connect">
-              {t("contact_discord_connect")}
-            </Link>
-          </p>
-          <Link className="home-button home-button--light" href="/contact">
-            {t("contact_discord_link")}
+          <p>{t("archive_thanks_body")}</p>
+          <Link className="home-button home-button--light" href="/archive">
+            {t("archive_hero_cta")}
             <span aria-hidden="true">↗</span>
           </Link>
         </div>
         <span className="home-join__index">
-          05 — 05 <i></i> JOIN THE PROJECT
+          05 — 05 <i></i> THANK YOU
         </span>
       </section>
     </main>

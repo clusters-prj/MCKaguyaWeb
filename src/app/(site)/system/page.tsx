@@ -28,7 +28,8 @@ export default function SystemPage() {
           <div className="system-card">
             <h3>3Dマップで見る構成</h3>
             <p>
-              自宅のProxmox 4ノードと、外部データセンターの間借りコンテナを、Cloudflare
+              自宅のProxmox
+              4ノードと、外部データセンターの間借りコンテナを、Cloudflare
               Tunnelでつないでいます。ドラッグで回転、部品や線をタップすると解説が出ます。
             </p>
             <span className="tech-tag">Proxmox VE</span>
